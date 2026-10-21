@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Churascaia · votre app</title>
+<link rel="icon" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<!--
+  ============ À MODIFIER FACILEMENT ============
+  Prix, calcul et contact : cherchez « MODIFIER ICI ».
+  À l'écran : site animé (une section = une diapo). Pour le PDF : double-clic sur « faire-le-pdf.command ».
+-->
+<style>
+@page{size:1280px 720px;margin:0}
+/* DA La Churascaia (comme l'app) : rouge Chu, brun-noir chaud, crème, ampoules dorées, boule à facettes */
+:root{--bg:#140a09;--card:#1f1110;--card2:#2a1513;--line:#3d2421;--txt:#f7ece4;--mut:#b99f95;--a:#d3141f;--a-d:#a30d12;--a2:#f5c7a1;--bulb:#ffbf5e;
+  --fd:'Anton',Impact,sans-serif;--fs:'Yellowtail',cursive;--fb:'Poppins',system-ui,sans-serif;--glow:0 0 22px rgba(211,20,31,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+html,body{background:var(--bg);color:var(--txt);font:400 19px/1.5 var(--fb);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{overflow-x:hidden}
+a{color:inherit}
+img{display:block}
+
+/* Barre du haut */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:12px 32px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .4s}
+nav.on{transform:none}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:500}
+nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--txt)}
+.sign{background:var(--a-d);border-radius:8px;padding:6px 11px 5px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 16px rgba(211,20,31,.45);display:inline-flex}
+.sign img{height:20px;filter:brightness(0) invert(1)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--a);box-shadow:var(--glow);z-index:21}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;background:var(--a);color:#fff;font:19px var(--fd);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;box-shadow:var(--glow);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(211,20,31,.85)}
+.btn.ghost{background:transparent;border:1px solid var(--a2);color:var(--a2);box-shadow:none}
+.btn.sm{padding:9px 18px;font-size:15px}
+#fab{display:none}
+
+/* Sections = diapos */
+.s{min-height:100vh;padding:84px max(80px,calc(50vw - 560px)) 64px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(700px 480px at 100% 0%,rgba(211,20,31,.16),rgba(211,20,31,0) 70%),var(--bg)}
+.s:nth-of-type(even){background:radial-gradient(700px 480px at 0% 100%,rgba(211,20,31,.14),rgba(211,20,31,0) 70%),var(--bg)}
+.k{font:600 13px var(--fb);letter-spacing:.3em;text-transform:uppercase;color:var(--a2);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.k::before{content:"";width:22px;height:3px;background:var(--a);box-shadow:var(--glow)}
+h1{font:400 84px/1 var(--fd);text-transform:uppercase;letter-spacing:.01em}
+h2{font:400 54px/1.05 var(--fd);text-transform:uppercase;max-width:1000px}
+.sc{font-family:var(--fs);text-transform:none;color:var(--a);font-size:1.15em;letter-spacing:0;text-shadow:var(--glow);display:inline-block;transform:translateY(.04em)}
+.neon{animation:flick 6s infinite}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.45}}
+.lead{font-size:22px;color:var(--mut);margin-top:18px;max-width:760px}
+.foot{position:absolute;left:max(80px,calc(50vw - 560px));bottom:22px;font-size:13px;color:var(--mut);max-width:900px}
+.num{position:absolute;right:40px;bottom:22px;font:15px var(--fd);color:var(--mut);letter-spacing:.1em}
+body{counter-reset:slide}.s{counter-increment:slide}.num::after{content:counter(slide,decimal-leading-zero)}
+.grid{display:grid;gap:18px;margin-top:34px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.card b{display:block;font:400 21px/1.2 var(--fd);text-transform:uppercase;letter-spacing:.03em;margin:8px 0 6px}
+.card p{color:var(--mut);font-size:16px;line-height:1.45}
+.ico{font-size:28px}
+.red{color:#ff4a52}
+
+/* Apparition au défilement */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.grid>.rv:nth-child(2),.phones>.rv:nth-child(2){transition-delay:.1s}.grid>.rv:nth-child(3),.phones>.rv:nth-child(3){transition-delay:.2s}
+.grid>.rv:nth-child(4),.phones>.rv:nth-child(4){transition-delay:.3s}.grid>.rv:nth-child(5),.phones>.rv:nth-child(5){transition-delay:.4s}
+.grid>.rv:nth-child(6){transition-delay:.5s}.grid>.rv:nth-child(7){transition-delay:.6s}.grid>.rv:nth-child(8){transition-delay:.7s}
+
+/* Couverture */
+.cover{padding-top:96px;isolation:isolate;background:var(--bg)}
+.cover>.bg{position:absolute;inset:0;z-index:-3;background:url(site-DSC09800.jpg) center 30%/cover;transform:scale(1.08);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.cover::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(20,10,9,.96) 0%,rgba(20,10,9,.8) 45%,rgba(90,6,10,.35) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.rays{position:absolute;right:8%;top:-30%;width:900px;height:900px;z-index:-1;border-radius:50%;opacity:.35;
+  background:repeating-conic-gradient(from 0deg,rgba(255,191,94,.35) 0 4deg,transparent 4deg 18deg);mask:radial-gradient(circle,#000 10%,transparent 65%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 65%);animation:rot 40s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:center}
+.hero .logo{height:64px;filter:drop-shadow(0 0 16px rgba(211,20,31,.9));margin-bottom:28px}
+.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero .since{margin-top:30px;font:600 13px var(--fb);letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+.badge{display:inline-block;background:#ffd400;color:#000;font:700 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:18px}
+.garland{position:absolute;top:0;left:0;right:0;height:70px;z-index:1;pointer-events:none}
+.garland svg{width:100%;height:100%}
+.garland i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bulb);box-shadow:0 0 14px 4px rgba(255,191,94,.7);animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;box-shadow:0 0 4px 1px rgba(255,191,94,.4)}}
+.stage{position:relative;height:560px}
+.stage .phone{position:absolute;right:0;bottom:0;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* Boule à facettes (comme dans l'app) */
+.ball{--z:130px;width:var(--z);height:var(--z);border-radius:50%;position:absolute;left:-40px;top:0;z-index:2;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 28%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.45) 0 1px,transparent 1px calc(var(--z)/12)),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,transparent 1px calc(var(--z)/12)),
+    conic-gradient(from 0deg,#e9e9ee,#8d8d95,#f7f7fb,#6f6f78,#dcdce4,#9a9aa3,#f3f3f7,#7d7d86,#e9e9ee);
+  box-shadow:inset -10px -12px 24px rgba(0,0,0,.55),0 0 50px rgba(255,191,94,.45);animation:spin 6s linear infinite,drop 1.4s cubic-bezier(.2,1.4,.4,1)}
+.ball::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:400px;background:linear-gradient(transparent,#bbb);transform:translateX(-50%)}
+@keyframes spin{to{background-position:0 0,0 0,calc(var(--z)/12) 0,0 0}}
+@keyframes drop{from{transform:translateY(-500px)}}
+
+/* Téléphones (captures 480 × 1040) */
+.phone{width:240px;aspect-ratio:480/1040;border-radius:34px;border:7px solid #2b1a18;background:#000;overflow:hidden;box-shadow:0 0 50px rgba(211,20,31,.28),0 20px 40px rgba(0,0,0,.5);flex:none}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone.lg{width:270px}
+.phones{display:flex;gap:22px;justify-content:center;margin-top:30px}
+.ph{text-align:center;flex:none}
+.ph .phone{width:190px;border-radius:28px;border-width:6px;transition:transform .35s,box-shadow .35s}
+.ph:hover .phone{transform:translateY(-10px) rotate(-1deg);box-shadow:0 0 60px rgba(211,20,31,.5)}
+.ph span{display:block;margin-top:12px;font:15px var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.duo{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center}
+.duo .phones{margin:0}
+
+ul.ok{list-style:none;margin-top:24px}
+ul.ok li{font-size:19px;margin-bottom:14px;padding-left:40px;position:relative}
+ul.ok li::before{content:"";position:absolute;left:0;top:5px;width:22px;height:22px;border-radius:50%;border:2px solid var(--a);background:radial-gradient(circle,var(--a) 0 4px,transparent 5px)}
+ul.ok b{color:var(--a2);font-weight:600}
+
+/* Chiffres */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.stats b{display:block;font:400 58px/1 var(--fd);color:var(--a);text-shadow:var(--glow)}
+.stats span{font-size:15px;color:var(--mut)}
+.strip{display:flex;gap:8px;margin:28px calc(-1 * max(80px,calc(50vw - 560px))) 0;padding:0 max(80px,calc(50vw - 560px))}
+.strip img{flex:1;min-width:0;height:190px;object-fit:cover;border-radius:10px;filter:saturate(1.1)}
+.marquee{margin:26px calc(-1 * max(80px,calc(50vw - 560px))) 0;overflow:hidden;border-block:1px solid var(--line);padding:12px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 40s linear infinite;font:22px var(--fd);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.marquee em{font-style:normal;color:var(--a);margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Démo */
+.try{display:flex;gap:22px;align-items:center;justify-content:center;margin-top:28px}
+.qr{width:96px;height:96px;background:#fff;border-radius:12px;padding:6px}
+.qr svg{width:100%;height:100%;display:block}
+.try p{font-size:15px;color:var(--mut);max-width:300px;text-align:left}
+
+/* Espace gérant (aperçu) */
+.admin{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 26px;font-size:16px;width:460px}
+.admin h4{font:400 20px var(--fd);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.admin h4 img{width:34px;height:34px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.row:last-child{border:0}
+.row em{font-style:normal;color:var(--mut);font-size:13px;display:block}
+.pill{border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.r{background:var(--a);border-color:var(--a)}
+
+/* Avant / après */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.vs h3{font:400 24px var(--fd);text-transform:uppercase;margin-bottom:16px}
+.vs ul{list-style:none}
+.vs li{font-size:18px;margin-bottom:12px;padding-left:32px;position:relative}
+.vs li::before{position:absolute;left:0;top:0;font-weight:700}
+.vs .no li{color:var(--mut)}.vs .no li::before{content:"✕";color:#6b4a45}
+.vs .yes{border-color:var(--a-d);background:radial-gradient(90% 120% at 100% 100%,rgba(211,20,31,.3),rgba(211,20,31,0) 60%),var(--card)}
+.vs .yes h3{color:#ff4a52}.vs .yes li::before{content:"✓";color:#ff4a52}
+
+/* Calcul */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.sl{margin-bottom:20px}
+.sl label{display:flex;justify-content:space-between;font-size:17px;margin-bottom:8px}
+.sl label b{font:400 24px var(--fd);color:var(--a2)}
+input[type=range]{width:100%;accent-color:var(--a);height:24px;cursor:pointer}
+.res{border:1px solid var(--a-d);border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(90% 120% at 100% 100%,rgba(211,20,31,.32),rgba(211,20,31,0) 60%),var(--card)}
+.res .big{font:400 72px/1 var(--fd);color:#ff4a52;text-shadow:var(--glow)}
+.res p{font-size:18px;margin-top:10px;color:#dccac2}
+.res .x{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:17px}
+.res .x b{font:400 30px var(--fd);color:var(--a2)}
+
+/* Prix */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px}
+.price.hi{border-color:var(--a);background:radial-gradient(90% 120% at 100% 100%,rgba(211,20,31,.32),rgba(211,20,31,0) 60%),var(--card)}
+.price .t{font:600 13px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.price.hi .t{color:var(--a2)}
+.price .v{font:400 54px/1.05 var(--fd);margin:14px 0 10px;white-space:nowrap}
+.price .v small{font-size:22px;color:var(--mut)}
+.price p{font-size:16px;color:var(--mut)}
+.safe{margin-top:26px;display:flex;gap:16px;align-items:center;border:1px dashed var(--a2);border-radius:16px;padding:16px 22px;font-size:17px}
+.safe .ico{font-size:30px}
+
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;position:relative}
+.road .n{font:400 54px var(--fd);color:var(--a);text-shadow:var(--glow)}
+
+.end{text-align:center;align-items:center;isolation:isolate}
+.end>.bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(20,10,9,.7),rgba(20,10,9,.94)),url(site-DSC05099.jpg) center/cover}
+.end .ballwrap{position:relative;height:150px;width:130px;margin:0 auto 10px}
+.end .ball{left:0}
+.contact{margin-top:26px;font:400 30px var(--fd);text-transform:uppercase;letter-spacing:.04em}
+.contact span{display:block;font:400 20px var(--fb);color:#dccac2;text-transform:none;letter-spacing:0;margin-top:4px}
+
+/* Mobile */
+@media screen and (max-width:860px){
+  html,body{font-size:16px}
+  nav{padding:10px 16px}nav .links{display:none}nav .btn{margin-left:auto}
+  .s{min-height:auto;padding:72px 16px 56px}
+  h1{font-size:50px}h2{font-size:36px}.lead{font-size:18px}
+  .hero,.duo,.calc,.vs,.faq,.c2,.c3,.c4,.prices,.road,.stats{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.stats b{font-size:42px}
+  .stage{height:430px;max-width:300px;margin:10px auto 0;width:100%}
+  .stage .phone{width:200px;right:10px}
+  .ball{--z:100px;left:0}.ball::before{height:110px}
+  .hero>div{min-width:0}.hero .logo{height:auto;width:min(100%,280px)}
+  .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:6px 16px 14px;gap:16px}
+  .ph{scroll-snap-align:center}
+  .duo .phones{margin-inline:-16px}
+  .strip,.marquee{margin-inline:-16px;padding-inline:16px}
+  .strip img{height:120px}.strip img:nth-child(n+4){display:none}
+  .admin{width:100%}
+  .try{flex-direction:column}.try p{text-align:center}
+  .res .big{font-size:52px}.price .v{font-size:44px}
+  .foot{position:static;margin-top:22px}.num{display:none}
+  .rays{width:600px;height:600px;right:-40%}
+  #fab{display:inline-flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:20;justify-content:center;transform:translateY(140%);transition:transform .4s}
+  #fab.on{transform:none}
+  .end{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* PDF : une section = une page 1280 × 720, tout visible, pas d'animation ni d'ombre floue */
+@media print{
+  nav,#bar,#fab,.cover .cta,.calc .hint{display:none!important}
+  .s{width:1280px;height:720px;min-height:0;padding:58px 80px;break-after:page;justify-content:center}
+  .s:last-child{break-after:auto}
+  .foot{left:80px}
+  .cover{padding-top:58px}
+  .rv{opacity:1!important;transform:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}
+  .cover>.bg{transform:none}
+  .ball{background:url(logo.svg) center/cover!important}
+  .strip,.marquee{margin-inline:-80px;padding-inline:80px}
+  .marquee div{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav">
+  <span class="sign"><img src="logo-rouge.png" alt="La Churascaia"></span>
+  <div class="links"><a href="#demo">La démo</a><a href="#ventes">Ce qui se vend</a><a href="#calcul">Ce que ça rapporte</a><a href="#prix">Prix</a><a href="#faq">Questions</a></div>
+  <a class="btn sm" href="#contact">Rendez-vous</a>
+</nav>
+
+<!-- 1. Couverture -->
+<section class="s cover">
+  <div class="bg"></div><div class="rays"></div>
+  <div class="garland" id="garland"></div>
+  <div class="hero">
+    <div>
+      <img class="logo rv" src="logo-rouge.png" alt="La Churascaia">
+      <div class="badge rv">Proposition · démo non officielle</div>
+      <h1 class="rv">L'app de la <span class="sc neon">Chu</span>,<br>dans la poche de<br>votre public</h1>
+      <p class="lead rv">Soirées, billets, stories, tables VIP, boutique, privatisation : toute la Churascaia dans une app à vos couleurs. Gratuite pour votre public, simple pour vous.</p>
+      <div class="cta rv"><a class="btn" href="#demo">▶ Voir la démo</a><a class="btn ghost" href="#calcul">Ce que ça rapporte</a></div>
+      <div class="since rv">Club de Camargue depuis 1965 · Vauvert</div>
+    </div>
+    <div class="stage">
+      <div class="ball"></div>
+      <div class="phone lg"><img src="cap-home.jpg" alt="Accueil de l'app"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Leurs chiffres -->
+<section class="s">
+  <div class="k rv">La Churascaia, aujourd'hui</div>
+  <h2 class="rv">60 ans de nuits, <span class="sc">une légende</span></h2>
+  <div class="stats">
+    <div class="rv"><b data-n="1965">1965</b><span>fondée par le manadier Jean Lafont</span></div>
+    <div class="rv"><b data-n="61" data-s="e">61e</b><span>saison, ouverte le 3 octobre</span></div>
+    <div class="rv"><b data-n="25.8" data-s=" k">25,8 k</b><span>abonnés Instagram @lachurascaia</span></div>
+    <div class="rv"><b data-n="550" data-s=" m²">550 m²</b><span>+ un patio de 400 m², 6 bars</span></div>
+  </div>
+  <div class="strip rv"><img src="site-DSC08461.jpg" alt=""><img src="15.jpg" alt=""><img src="site-DSC09015.jpg" alt=""><img src="9.jpg" alt=""><img src="14.jpg" alt=""><img src="site-DSC05560.jpg" alt=""></div>
+  <div class="marquee rv" aria-label="Ils sont passés à la Chu"><div id="mq"></div></div>
+  <div class="foot">Relevé sur Instagram @lachurascaia et lachurascaia.fr le 15/10/2026 · Ils sont passés à la Chu.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 3. Constat -->
+<section class="s">
+  <div class="k rv">Le constat</div>
+  <h2 class="rv">Votre public vous adore…<br><span class="sc">mais il est chez Instagram.</span></h2>
+  <div class="grid c3">
+    <div class="card rv"><span class="ico">📉</span><b>L'algorithme décide</b><p>25,8 k abonnés, mais chaque story et chaque annonce n'atteint que ceux qu'Instagram veut bien choisir.</p></div>
+    <div class="card rv"><span class="ico">🧩</span><b>Tout est éparpillé</b><p>Instagram pour l'affiche, Shotgun pour le billet, le site pour la privatisation, le téléphone pour les tables.</p></div>
+    <div class="card rv"><span class="ico">📇</span><b>Vos fans ne sont pas à vous</b><p>Ils appartiennent à Instagram et à Shotgun. Vous ne savez pas qui revient chaque samedi.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 4. Solution -->
+<section class="s">
+  <div class="k rv">La solution</div>
+  <h2 class="rv">Votre app, <span class="sc">gratuite pour votre public</span></h2>
+  <div class="grid c4">
+    <div class="card rv"><span class="ico">🪩</span><b>La DA de la Chu</b><p>Rouge Chu, boule à facettes, guirlandes du patio, votre logo manuscrit.</p></div>
+    <div class="card rv"><span class="ico">📅</span><b>Soirées et billets</b><p>Affiches, line-up, compte à rebours, billetterie Shotgun en un clic.</p></div>
+    <div class="card rv"><span class="ico">📸</span><b>Stories en direct</b><p>Vos stories Instagram arrivent toutes seules dans l'app.</p></div>
+    <div class="card rv"><span class="ico">🔔</span><b>Notifications</b><p>Nouvelle date, last call : vos fans prévenus directement.</p></div>
+    <div class="card rv"><span class="ico">🥂</span><b>Tables VIP</b><p>Choisies sur le plan de la salle, demandées en 30 secondes.</p></div>
+    <div class="card rv"><span class="ico">💳</span><b>Carte de fidélité</b><p>10 tampons, des récompenses : ils reviennent pour les débloquer.</p></div>
+    <div class="card rv"><span class="ico">🌍</span><b>4 langues</b><p>Français, anglais, espagnol, allemand : pour les touristes de Camargue.</p></div>
+    <div class="card rv"><span class="ico">📱</span><b>Sans store</b><p>Un lien en bio ou un QR à l'entrée : elle s'ajoute à l'écran d'accueil.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 5. Démo -->
+<section class="s" id="demo" style="text-align:center">
+  <div class="k rv" style="justify-content:center">Démo · réalisée pour la Churascaia</div>
+  <h2 class="rv" style="margin:0 auto">Elle existe <span class="sc">déjà</span></h2>
+  <div class="phones">
+    <div class="ph rv"><div class="phone"><img src="cap-home.jpg" alt=""></div><span>Accueil</span></div>
+    <div class="ph rv"><div class="phone"><img src="cap-live.jpg" alt=""></div><span>Stories</span></div>
+    <div class="ph rv"><div class="phone"><img src="cap-events.jpg" alt=""></div><span>Soirées</span></div>
+    <div class="ph rv"><div class="phone"><img src="cap-lineup.jpg" alt=""></div><span>Line-up</span></div>
+    <div class="ph rv"><div class="phone"><img src="cap-jourj.jpg" alt=""></div><span>Jour J</span></div>
+  </div>
+  <div class="try rv">
+    <div class="qr" id="qr"></div>
+    <p>Scannez avec votre téléphone, ou <a href="https://azizbena-stack.github.io/md-jhu8lsga1qhxvxiq/" target="_blank" rel="noopener"><b style="color:var(--a2)">ouvrez la démo</b></a> : elle s'essaie tout de suite, sans rien installer.</p>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 6. Stories et concours -->
+<section class="s">
+  <div class="duo">
+    <div>
+      <div class="k rv">Toujours vivante</div>
+      <h2 class="rv">Vos stories Instagram, <span class="sc">en direct</span></h2>
+      <ul class="ok">
+        <li class="rv"><b>Vous postez</b> votre story sur Instagram, comme d'habitude. Rien de plus à faire.</li>
+        <li class="rv"><b>L'app la récupère</b> toute seule et prévient votre public : notification, pastille rouge.</li>
+        <li class="rv"><b>24 h puis elle disparaît</b>, comme sur Instagram. Photos et vidéos.</li>
+        <li class="rv"><b>Jeu concours</b> : 2 places pour Halloween, +1 chance par pote invité. Chaque concours amène de nouveaux fans.</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="ph rv"><div class="phone"><img src="cap-live.jpg" alt=""></div><span>Stories</span></div>
+      <div class="ph rv"><div class="phone"><img src="cap-concours.jpg" alt=""></div><span>Concours</span></div>
+    </div>
+  </div>
+  <div class="foot">Version officielle : compte Instagram pro relié à Facebook, autorisation Meta donnée une seule fois. Concours de la démo fictif.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 7. Fidélité -->
+<section class="s">
+  <div class="duo">
+    <div>
+      <div class="k rv">Toute la saison</div>
+      <h2 class="rv">Des clients <span class="sc">qui reviennent</span></h2>
+      <div class="grid c2">
+        <div class="card rv"><span class="ico">💳</span><b>Carte Chu</b><p>1 soirée = 1 tampon, scanné à l'entrée. Vestiaire, conso, entrée offerts.</p></div>
+        <div class="card rv"><span class="ico">🎟️</span><b>Passeport</b><p>« J'y étais » : chaque soirée cochée fait monter de niveau.</p></div>
+        <div class="card rv"><span class="ico">🤝</span><b>Parrainage</b><p>Un code CHU par membre : vos clients recrutent pour vous.</p></div>
+        <div class="card rv"><span class="ico">🖼️</span><b>Moments</b><p>Vos posts, vos « À la une » et 60 ans de photos au même endroit.</p></div>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="ph rv"><div class="phone"><img src="cap-moi.jpg" alt=""></div><span>Ma carte</span></div>
+      <div class="ph rv"><div class="phone"><img src="cap-moments.jpg" alt=""></div><span>Moments</span></div>
+    </div>
+  </div>
+  <div class="foot">Récompenses de la démo données à titre d'exemple : c'est vous qui les choisissez.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 8. Ce qui se vend dans l'app -->
+<section class="s" id="ventes">
+  <div class="duo">
+    <div>
+      <div class="k rv">Ce qui se vend dans l'app</div>
+      <h2 class="rv" style="font-size:48px">Tables, boutique, <span class="sc">privatisations</span></h2>
+      <ul class="ok">
+        <li class="rv"><b>Tables VIP sur plan</b> : le client choisit sa table, la date, le nombre de personnes. Vous recevez la demande.</li>
+        <li class="rv"><b>La boutique</b> : T-shirt Roubine, 60 ans, casquette Mi Casa… réservés dans l'app, récupérés au vestiaire.</li>
+        <li class="rv"><b>Privatisation</b> : 550 m², patio de 400 m², 6 bars. Une demande de devis complète en une minute.</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="ph rv"><div class="phone"><img src="cap-vip.jpg" alt=""></div><span>Table VIP</span></div>
+      <div class="ph rv"><div class="phone"><img src="cap-shop.jpg" alt=""></div><span>Boutique</span></div>
+      <div class="ph rv"><div class="phone"><img src="cap-priv.jpg" alt=""></div><span>Privatiser</span></div>
+    </div>
+  </div>
+  <div class="foot">Articles et prix réels de la boutique lachurascaia.fr. Plan de table et prix VIP de la démo fictifs.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 9. Espace gérant -->
+<section class="s">
+  <div class="duo">
+    <div>
+      <div class="k rv">L'espace gérant</div>
+      <h2 class="rv">Vous gardez <span class="sc">la main</span></h2>
+      <ul class="ok">
+        <li class="rv">Une soirée, un line-up, un lien Shotgun ajoutés en 2 minutes</li>
+        <li class="rv">Les demandes de tables et de privatisation au même endroit</li>
+        <li class="rv">Une notification à tous, ou seulement aux fans d'un artiste</li>
+        <li class="rv">D'où vient votre public, ce qu'il réclame, ce qu'il a pensé de la soirée</li>
+        <li class="rv">Depuis votre téléphone, sans technicien</li>
+      </ul>
+    </div>
+    <div class="admin rv">
+      <h4><img src="logo.svg" alt="">Espace gérant</h4>
+      <div class="row"><div>Halloween Disco Inferno<em>Sam. 31 oct. · 23:00 → 05:00 · 10,99 €</em></div><span class="pill">Modifier</span></div>
+      <div class="row"><div>Disconnect × Sidney Charles<em>Mar. 10 nov. · 22:00 → 05:00</em></div><span class="pill">Modifier</span></div>
+      <div class="row"><div>Table V2 · 8 personnes<em>Sam. 31 oct. · demande reçue</em></div><span class="pill">Répondre</span></div>
+      <div class="row"><div>Privatisation · anniversaire<em>80 invités · demande de devis</em></div><span class="pill">Voir</span></div>
+      <div class="row"><div>Instagram<em>@lachurascaia</em></div><span class="pill">Connecté ✓</span></div>
+      <div class="row"><div>Notification<em>« Last call Halloween : 50 places 🎃 »</em></div><span class="pill r">Envoyer</span></div>
+    </div>
+  </div>
+  <div class="foot">Aperçu indicatif de l'espace gérant (demandes fictives).</div>
+  <div class="num"></div>
+</section>
+
+<!-- 10. Avant / après -->
+<section class="s">
+  <div class="k rv">La différence</div>
+  <h2 class="rv">Sans app, <span class="sc">avec votre app</span></h2>
+  <div class="vs">
+    <div class="card no rv"><h3>Aujourd'hui</h3><ul>
+      <li>Vos annonces dépendent de l'algorithme</li>
+      <li>« Dernières places » : poster, re-poster, sponsoriser</li>
+      <li>Tables et privatisations au téléphone</li>
+      <li>Aucune idée de qui revient chaque samedi</li></ul></div>
+    <div class="card yes rv"><h3>Avec l'app de la Chu</h3><ul>
+      <li>Une notification touche directement vos fans</li>
+      <li>Vos last calls sans payer de pub</li>
+      <li>Tables, boutique, devis : des demandes prêtes à traiter</li>
+      <li>Vos fidèles repérés et récompensés</li></ul></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 11. Calcul  ============ MODIFIER ICI (CALCUL : valeurs par défaut des curseurs) ============ -->
+<section class="s" id="calcul">
+  <div class="k rv">Ce que ça rapporte</div>
+  <h2 class="rv">Faites <span class="sc">le calcul</span></h2>
+  <div class="calc">
+    <div class="card rv" style="padding:26px 28px">
+      <div class="sl"><label for="cb">Billets vendus en plus par soirée <b id="vb">30</b></label><input type="range" id="cb" min="0" max="150" step="5" value="30"></div>
+      <div class="sl"><label for="cp">Prix moyen du billet <b id="vp">12 €</b></label><input type="range" id="cp" min="8" max="25" step="1" value="12"></div>
+      <div class="sl"><label for="cs">Soirées dans la saison <b id="vs">20</b></label><input type="range" id="cs" min="5" max="50" step="1" value="20"></div>
+      <p class="hint" style="font-size:14px;color:var(--mut)">Bougez les curseurs avec vos propres chiffres.</p>
+    </div>
+    <div class="res rv">
+      <div class="big" id="rt">7 200 €</div>
+      <p>de billetterie en plus sur la saison, grâce aux notifications et aux last calls.</p>
+      <div class="x">Une seule soirée paie <b id="rm">3,6</b> mois d'abonnement.<br>La saison rembourse <b id="rx">× 4,6</b> le coût de la 1re année.</div>
+    </div>
+  </div>
+  <div class="foot">Exemple avec des hypothèses prudentes, sans compter les tables VIP, la boutique ni les privatisations. Coût 1re année : 380 € + 12 × 100 € = 1 580 € HT.</div>
+  <div class="num"></div>
+</section>
+
+<!-- 12. Prix  ============ MODIFIER ICI (PRIX) ============ -->
+<section class="s" id="prix">
+  <div class="k rv">Combien ça coûte</div>
+  <h2 class="rv">Simple et <span class="sc">sans surprise</span></h2>
+  <div class="prices">
+    <div class="price rv"><div class="t">Votre public</div><div class="v">0 €</div><p>Gratuite, sans compte à payer, sans store.</p></div>
+    <div class="price rv"><div class="t">Mise en place</div><div class="v">380 € <small>HT</small></div><p>Une seule fois : l'app à votre image, vos contenus, la connexion Instagram et Shotgun.</p></div>
+    <div class="price hi rv"><div class="t">Abonnement</div><div class="v">100 € <small>HT / mois</small></div><p>Hébergement, mises à jour, nouvelles options, assistance.</p></div>
+  </div>
+  <div class="safe rv"><span class="ico">🛡️</span><div><b>Zéro risque :</b> vous ne payez rien tant que l'app n'est pas réellement en ligne.</div></div>
+  <div class="num"></div>
+</section>
+
+<!-- 13. Questions -->
+<section class="s" id="faq">
+  <div class="k rv">Vos questions</div>
+  <h2 class="rv">Ce qu'on nous <span class="sc">demande souvent</span></h2>
+  <div class="faq">
+    <div class="card rv"><b>Et Shotgun ?</b><p>On le garde : l'app envoie vers votre billetterie Shotgun. Elle ajoute ce que Shotgun ne fait pas : votre marque, vos notifications, vos tables, votre boutique.</p></div>
+    <div class="card rv"><b>Mon public va l'installer ?</b><p>Pas de store : un lien en bio ou un QR code à l'entrée et au bar, et l'app s'ajoute à l'écran d'accueil.</p></div>
+    <div class="card rv"><b>Ça me prend du temps ?</b><p>Non : vos posts et stories Instagram arrivent tout seuls. Le reste se change en 2 minutes depuis l'espace gérant.</p></div>
+    <div class="card rv"><b>À qui sont les données ?</b><p>À vous. Elles sont traitées dans le respect du RGPD.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 14. Démarrer -->
+<section class="s">
+  <div class="k rv">Pour démarrer</div>
+  <h2 class="rv">En ligne <span class="sc">en quelques semaines</span></h2>
+  <div class="road">
+    <div class="card rv"><div class="n">1</div><b>On se voit</b><p>1 heure à Vauvert pour parler de vos soirées.</p></div>
+    <div class="card rv"><div class="n">2</div><b>On finalise</b><p>La démo existe déjà : on l'ajuste avec vous.</p></div>
+    <div class="card rv"><div class="n">3</div><b>Instagram connecté</b><p>Une fois, par la méthode officielle de Meta.</p></div>
+    <div class="card rv"><div class="n">4</div><b>Lancement</b><p>QR code à l'entrée un samedi soir, et votre public est dedans.</p></div>
+  </div>
+  <div class="num"></div>
+</section>
+
+<!-- 15. Fin  ============ MODIFIER ICI (CONTACT) ============ -->
+<section class="s end" id="contact">
+  <div class="bg"></div>
+  <div class="ballwrap"><div class="ball"></div></div>
+  <h2 class="rv" style="margin:0 auto">Prenons <span class="sc neon">rendez-vous</span></h2>
+  <p class="lead rv" style="margin:16px auto 0">1 heure pour vous montrer l'app de la Churascaia sur votre téléphone.</p>
+  <div class="rv" style="margin-top:28px"><a class="btn" href="mailto:azizbena@gmail.com?subject=App%20La%20Churascaia">✉ Écrire à Aziz</a></div>
+  <div class="contact rv">Aziz Bena<span>azizbena@gmail.com</span></div>
+</section>
+
+<a class="btn" id="fab" href="#contact">Prendre rendez-vous</a>
+
+<script>
+// Guirlande d'ampoules du patio (couverture)
+const g = document.getElementById('garland'), N = 22;
+let path = 'M0,8';
+for (let i = 0; i < N; i++) {
+  const x = (i + .5) / N * 100, y = i % 2 ? 40 : 26;
+  path += ` Q${x - 50 / N},${y + 10} ${x},${y}`;
+  const b = document.createElement('i');
+  b.style.cssText = `left:calc(${x}% - 6px);top:${y - 2}px;animation-delay:${(i * .37) % 2.4}s`;
+  g.appendChild(b);
+}
+g.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 70" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#5a3a30" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>`);
+
+// Ils sont passés à la Chu (liste du site et de Shotgun, comme dans l'app)
+const LEG = ['Cerrone', 'Bob Sinclar', 'Martin Solveig', 'Richie Hawtin', 'Les Rita Mitsouko', 'Les Négresses Vertes', 'Worakls', 'Mestiza', 'Noze', 'Sébastien Léger', 'Tony Romera', 'Sidney Charles'];
+const mq = LEG.map(n => n + '<em>✦</em>').join('');
+document.getElementById('mq').innerHTML = mq + mq;
+
+// Vrai QR code vers la démo en ligne
+try { const q = qrcode(0, 'M'); q.addData('https://azizbena-stack.github.io/md-jhu8lsga1qhxvxiq/'); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 0, scalable: true}); } catch (e) {}
+
+// Calcul (abonnement 100 €/mois, mise en place 380 € : MODIFIER ICI si les prix changent)
+const ABO = 100, SETUP = 380, eur = n => Math.round(n).toLocaleString('fr-FR') + ' €', dec = n => n.toLocaleString('fr-FR', {maximumFractionDigits: 1});
+const $ = id => document.getElementById(id);
+function calc() {
+  const b = +$('cb').value, p = +$('cp').value, s = +$('cs').value, tot = b * p * s;
+  $('vb').textContent = b; $('vp').textContent = p + ' €'; $('vs').textContent = s;
+  $('rt').textContent = eur(tot); $('rm').textContent = dec(b * p / ABO); $('rx').textContent = '× ' + dec(tot / (SETUP + 12 * ABO));
+}
+['cb', 'cp', 'cs'].forEach(id => $(id).addEventListener('input', calc)); calc();
+
+// Apparitions, compteurs, barre de progression (écran seulement : le PDF montre tout)
+const count = el => {
+  const n = +el.dataset.n, s = el.dataset.s || '', d = n % 1 ? 1 : 0, from = n > 1000 ? n - 60 : 0, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1400), v = from + (n - from) * (1 - (1 - k) ** 3);
+    el.textContent = v.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: n < 1000 || n > 9999}) + s; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+if (!matchMedia('print').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    e.target.classList.add('in'); e.target.querySelectorAll('[data-n]').forEach(count); io.unobserve(e.target); }), {threshold: .15});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+} else document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')));
+const onScroll = () => { const h = document.documentElement, y = h.scrollTop;
+  $('bar').style.width = y / (h.scrollHeight - innerHeight) * 100 + '%';
+  $('nav').classList.toggle('on', y > innerHeight * .6); $('fab').classList.toggle('on', y > innerHeight * .6 && y < h.scrollHeight - innerHeight * 1.6); };
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+</script>
+</body>
+</html>
